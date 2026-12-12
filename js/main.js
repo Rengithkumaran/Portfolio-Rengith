@@ -1,7 +1,7 @@
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
 document.documentElement.classList.add('js');
-setTimeout(()=>$('#loader').classList.add('done'),rm?0:1500);
+// setTimeout(()=>$('#loader').classList.add('done'),rm?0:1500);
 function count(el){const n=+el.dataset.n,t0=performance.now();if(rm){el.textContent=n;return}(function s(t){const k=Math.min((t-t0)/1500,1);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s)})(t0)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');if(t.dataset.n)count(t);io.unobserve(t)}),{threshold:.15});
 $$('.rv,[data-n]').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
